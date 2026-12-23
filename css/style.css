@@ -2,13 +2,14 @@
    RESET & VARIABLES (TEMA MARRON MEWAH)
    ============================================ */
 :root {
-    --primary-marron: #6D4C41;       /* Cokelat utama */
-    --deep-marron: #3E2723;          /* Cokelat kopi gelap */
-    --light-marron: #8D6E63;         /* Cokelat cappuccino */
-    --warm-accent: #D4AF37;          /* Aksen emas hangat untuk glow */
-    --soft-cream: #EFEBE9;           /* Krem lembut (pengganti putih murni) */
-    --dark-bg: #1A120B;              /* Latar belakang sangat gelap */
-    --glass-bg: rgba(62, 39, 35, 0.35); /* Kaca bernuansa marron */
+    --primary-marron: #6D4C41;
+    --deep-marron: #3E2723;
+    --light-marron: #8D6E63;
+    --warm-accent: #D4AF37;
+    --soft-cream: #EFEBE9;
+    --dark-bg: #1A120B;
+    --glass-bg: rgba(62, 39, 35, 0.35);
+    --glass-border: rgba(212, 175, 55, 0.2);
 }
 
 * {
@@ -20,7 +21,6 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    /* Gradasi marron yang dalam dan bergerak */
     background: linear-gradient(135deg, #1A120B 0%, #2C1A12 25%, #3E2723 50%, #2C1A12 75%, #1A120B 100%);
     background-size: 400% 400%;
     animation: gradientShift 15s ease infinite;
@@ -37,42 +37,22 @@ body {
     100% { background-position: 0% 50%; }
 }
 
-/* Partikel bintang/kilau marron di seluruh website */
+/* Background Particles */
 body::before {
     content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background-image:
         radial-gradient(1.5px 1.5px at 10% 20%, var(--warm-accent), transparent),
         radial-gradient(1px 1px at 25% 60%, var(--soft-cream), transparent),
         radial-gradient(1.5px 1.5px at 40% 10%, var(--light-marron), transparent),
         radial-gradient(1px 1px at 55% 80%, var(--soft-cream), transparent),
         radial-gradient(1.5px 1.5px at 70% 30%, var(--warm-accent), transparent),
-        radial-gradient(1px 1px at 85% 70%, var(--light-marron), transparent),
-        radial-gradient(1.5px 1.5px at 95% 15%, var(--soft-cream), transparent),
-        radial-gradient(1px 1px at 5% 90%, var(--warm-accent), transparent);
+        radial-gradient(1px 1px at 85% 70%, var(--light-marron), transparent);
     background-size: 100% 100%;
     animation: starsTwinkle 4s ease-in-out infinite alternate;
     opacity: 0.6;
-    pointer-events: none;
-    z-index: 0;
-}
-
-body::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-        radial-gradient(circle at 20% 30%, rgba(109, 76, 65, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(62, 39, 35, 0.1) 0%, transparent 60%);
-    animation: glowMove 8s ease-in-out infinite alternate;
     pointer-events: none;
     z-index: 0;
 }
@@ -83,50 +63,83 @@ body::after {
     100% { opacity: 0.4; transform: scale(1); }
 }
 
-@keyframes glowMove {
-    0% { transform: translate(0, 0); opacity: 0.5; }
-    50% { transform: translate(-20px, 20px); opacity: 0.8; }
-    100% { transform: translate(20px, -20px); opacity: 0.5; }
-}
-
-/* FALLING HEARTS GLOBAL (Warna Marron & Emas) */
-.falling-hearts-global {
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+#romanticLoader {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #2C1A12, #3E2723, #6D4C41);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
-.falling-hearts-global li {
+.loader-content {
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 120px;
+    height: 80px;
+    background: var(--soft-cream);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    margin: 0 auto 20px;
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.letter {
     position: absolute;
-    top: -100px;
-    font-size: calc(var(--s) * 16px);
-    color: var(--light-marron);
+    top: 10px; left: 10px;
+    width: 100px; height: 60px;
+    background: white;
+    border-radius: 4px;
+}
+
+.heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: var(--warm-accent);
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.loader-content p {
+    color: var(--soft-cream);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+#romanticLoader.hidden {
     opacity: 0;
-    animation: heartFall linear infinite;
-    animation-duration: calc(var(--d) * 1s);
-    animation-delay: calc(var(--i) * 0.8s);
-    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
-    list-style: none;
+    visibility: hidden;
 }
 
-.falling-hearts-global li:nth-child(odd) { color: var(--primary-marron); }
-.falling-hearts-global li:nth-child(3n) { color: rgba(239, 235, 233, 0.5); }
-.falling-hearts-global li:nth-child(5n) { color: var(--warm-accent); }
-
-@keyframes heartFall {
-    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
-    5% { opacity: 0.5; }
-    50% { opacity: 0.3; }
-    95% { opacity: 0.2; }
-    100% { transform: translateY(110vh) rotate(360deg) scale(1); opacity: 0; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* NAVBAR */
+/* ============================================
+   NAVBAR
+   ============================================ */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -139,8 +152,8 @@ body::after {
     width: 100%;
     z-index: 1000;
     backdrop-filter: blur(20px);
-    border-bottom: 2px solid rgba(212, 175, 55, 0.2);
-    transition: all 0.3s ease;
+    border-bottom: 2px solid var(--glass-border);
+    transition: all 0.4s ease;
     box-shadow: 0 5px 25px rgba(62, 39, 35, 0.5);
 }
 
@@ -156,24 +169,12 @@ body::after {
     box-shadow: 0 8px 35px rgba(0, 0, 0, 0.6);
 }
 
-.navbar::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.2);
-    pointer-events: none;
-}
-
 .logo {
     font-size: 1.8rem;
     color: var(--soft-cream);
     font-weight: bold;
     font-family: 'Dancing Script', cursive;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
-    position: relative;
     z-index: 2;
 }
 
@@ -181,18 +182,19 @@ body::after {
     animation: beat 1s infinite;
     display: inline-block;
     color: var(--warm-accent);
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
 }
 
 .nav-links {
     list-style: none;
     display: flex;
     gap: 30px;
-    position: relative;
     z-index: 2;
 }
-
-.nav-links li { position: relative; }
 
 .nav-links a {
     text-decoration: none;
@@ -202,7 +204,6 @@ body::after {
     position: relative;
     padding: 5px 0;
     font-weight: 500;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .nav-links a::after {
@@ -217,11 +218,7 @@ body::after {
 }
 
 .nav-links a:hover::after { width: 100%; }
-
-.nav-links a:hover {
-    color: var(--warm-accent);
-    transform: translateY(-2px);
-}
+.nav-links a:hover { color: var(--warm-accent); transform: translateY(-2px); }
 
 .burger {
     display: none;
@@ -243,7 +240,9 @@ body::after {
 .burger.toggle .line2 { opacity: 0; }
 .burger.toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
 
-/* HERO */
+/* ============================================
+   HERO SECTION
+   ============================================ */
 .hero {
     height: 100vh;
     position: relative;
@@ -253,100 +252,6 @@ body::after {
     text-align: center;
     overflow: hidden;
     z-index: 1;
-}
-
-.animation-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 1;
-}
-
-.stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.stars::before,
-.stars::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        radial-gradient(2px 2px at 20px 30px, var(--warm-accent), transparent),
-        radial-gradient(2px 2px at 40px 70px, var(--light-marron), transparent),
-        radial-gradient(1px 1px at 90px 40px, var(--soft-cream), transparent),
-        radial-gradient(2px 2px at 160px 120px, var(--primary-marron), transparent);
-    background-repeat: repeat;
-    background-size: 800px 300px;
-    animation: twinkle 4s ease-in-out infinite alternate;
-    opacity: 0.6;
-}
-
-.stars::after {
-    animation-delay: -2s;
-    animation-duration: 5s;
-    opacity: 0.4;
-}
-
-.twinkling {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 50% 50%, rgba(109, 76, 65, 0.15) 0%, transparent 70%);
-    animation: pulse-bg 6s ease-in-out infinite;
-}
-
-.hearts {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    list-style: none;
-}
-
-.hearts li {
-    position: absolute;
-    bottom: -100px;
-    left: calc(var(--x) * 1%);
-    font-size: calc(var(--s) * 20px);
-    color: var(--light-marron);
-    opacity: 0;
-    animation: fall linear infinite;
-    animation-duration: calc(var(--d) * 1s);
-    animation-delay: calc(var(--i) * 0.5s);
-    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
-}
-
-.hearts li:nth-child(odd) { color: var(--primary-marron); }
-.hearts li:nth-child(3n) { color: rgba(239, 235, 233, 0.7); }
-
-@keyframes fall {
-    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
-    10% { opacity: 0.8; }
-    90% { opacity: 0.6; }
-    100% { transform: translateY(-120vh) rotate(720deg) scale(1.2); opacity: 0; }
-}
-
-@keyframes twinkle {
-    0% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.8; transform: scale(1.05); }
-    100% { opacity: 0.5; transform: scale(1); }
-}
-
-@keyframes pulse-bg {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.1); }
 }
 
 .hero-content {
@@ -363,6 +268,7 @@ body::after {
     margin-bottom: 20px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 30px rgba(109, 76, 65, 0.5), 0 0 60px rgba(212, 175, 55, 0.3);
     animation: glow 2s ease-in-out infinite alternate;
+    font-family: 'Dancing Script', cursive;
 }
 
 .hero p {
@@ -388,17 +294,14 @@ body::after {
 .btn-elegant::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
     background: linear-gradient(135deg, var(--primary-marron), var(--deep-marron), var(--warm-accent));
     transition: 0.4s;
     z-index: -1;
 }
 
 .btn-elegant:hover::before { left: 0; }
-
 .btn-elegant:hover {
     color: var(--soft-cream);
     border-color: var(--warm-accent);
@@ -406,7 +309,23 @@ body::after {
     transform: translateY(-3px);
 }
 
-/* SECTIONS */
+@keyframes glow {
+    from {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 20px rgba(109, 76, 65, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+    }
+    to {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 30px rgba(109, 76, 65, 0.7), 0 0 60px rgba(212, 175, 55, 0.4), 0 0 80px rgba(212, 175, 55, 0.2);
+    }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
 .section-padding {
     padding: 100px 5%;
     position: relative;
@@ -426,10 +345,11 @@ body::after {
     margin-bottom: 30px;
     color: var(--light-marron);
     text-shadow: 0 0 20px rgba(109, 76, 65, 0.4);
+    font-family: 'Dancing Script', cursive;
 }
 
 .section-title::after {
-    content: '☕'; /* Bisa diganti ❤️ jika mau tetap hati */
+    content: '❤️';
     display: block;
     font-size: 2rem;
     margin-top: 10px;
@@ -443,34 +363,28 @@ body::after {
     color: rgba(239, 235, 233, 0.7);
 }
 
-.text-white { color: var(--soft-cream); }
-.dark-bg { background: rgba(44, 26, 18, 0.6); backdrop-filter: blur(5px); }
-.video-section-bg { background: rgba(26, 18, 11, 0.6); backdrop-filter: blur(5px); }
-
-/* GLASS EFFECT (Marron Tinted) */
-.glass-effect {
-    background: var(--glass-bg);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(212, 175, 55, 0.15);
-    border-radius: 20px;
-    padding: 50px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-    transition: all 0.3s ease;
-}
-
-.glass-effect:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 40px rgba(109, 76, 65, 0.4);
-    border-color: var(--warm-accent);
-}
-
-/* ABOUT */
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
 .about-card {
     text-align: center;
     max-width: 800px;
     margin: 0 auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
     border-left: 5px solid var(--primary-marron);
     border-right: 5px solid var(--primary-marron);
+    transition: all 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(109, 76, 65, 0.4);
+    border-color: var(--warm-accent);
 }
 
 .about-text h3 {
@@ -503,7 +417,7 @@ body::after {
     background: rgba(109, 76, 65, 0.15);
     border-radius: 15px;
     transition: all 0.3s ease;
-    border: 1px solid rgba(212, 175, 55, 0.2);
+    border: 1px solid var(--glass-border);
 }
 
 .stat-item:hover {
@@ -515,7 +429,9 @@ body::after {
 .stat-item i { font-size: 2.5rem; margin-bottom: 10px; color: var(--warm-accent); }
 .stat-item span { font-size: 1.2rem; font-weight: 600; }
 
-/* PHOTO GALLERY */
+/* ============================================
+   PHOTO GALLERY (TIDAK DIUBAH STRUKTUR)
+   ============================================ */
 .gallery-preview {
     display: flex;
     justify-content: center;
@@ -566,7 +482,9 @@ body::after {
 
 .photo-frame:hover .overlay { opacity: 1; }
 
-/* MODAL GALLERY */
+/* ============================================
+   MODAL GALLERY (TIDAK DIUBAH)
+   ============================================ */
 .modal {
     display: none;
     position: fixed;
@@ -630,7 +548,7 @@ body::after {
 }
 
 /* ============================================
-   VIDEO GALLERY - PREVIEW (HALAMAN UTAMA)
+   VIDEO SECTION (TIDAK DIUBAH STRUKTUR)
    ============================================ */
 .video-preview-wrapper {
     display: flex;
@@ -739,9 +657,7 @@ body::after {
     border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
-/* ============================================
-   VIDEO GALLERY MODAL
-   ============================================ */
+/* Video Gallery Modal */
 .video-modal-content {
     max-width: 1200px;
 }
@@ -758,7 +674,6 @@ body::after {
     margin-bottom: 40px;
 }
 
-/* Video Category */
 .video-category {
     margin-bottom: 50px;
     animation: fadeInUp 0.6s ease;
@@ -794,7 +709,6 @@ body::after {
     border: 1px solid var(--warm-accent);
 }
 
-/* Video Grid */
 .video-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -820,7 +734,6 @@ body::after {
     box-shadow: 0 15px 40px rgba(109, 76, 65, 0.4);
 }
 
-/* Thumbnail Video */
 .video-thumb-video {
     position: relative;
     width: 100%;
@@ -875,7 +788,6 @@ body::after {
     transform: translate(-50%, -50%) scale(1);
 }
 
-/* Video Info */
 .video-info {
     padding: 15px;
     flex: 1;
@@ -889,7 +801,6 @@ body::after {
     font-size: 1rem;
     color: var(--soft-cream);
     margin-bottom: 8px;
-    font-family: 'Poppins', sans-serif;
     font-weight: 600;
     line-height: 1.3;
     text-align: center;
@@ -907,9 +818,7 @@ body::after {
     color: var(--warm-accent);
 }
 
-/* ============================================
-   VIDEO PLAYER MODAL
-   ============================================ */
+/* Video Player Modal */
 .video-player-modal {
     z-index: 3000;
 }
@@ -948,7 +857,7 @@ body::after {
 }
 
 /* ============================================
-   SOSMED & FOOTER
+   FOOTER & SOSMED
    ============================================ */
 .footer-section {
     background: rgba(26, 18, 11, 0.8);
@@ -960,10 +869,8 @@ body::after {
 .footer-section::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
     background: linear-gradient(90deg, transparent, var(--primary-marron), var(--warm-accent), var(--light-marron), var(--deep-marron), transparent);
     animation: footerLine 3s linear infinite;
 }
@@ -1000,17 +907,14 @@ body::after {
 .social-btn::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background: linear-gradient(135deg, var(--primary-marron), var(--warm-accent));
     opacity: 0;
     transition: 0.3s;
 }
 
 .social-btn:hover::before { opacity: 1; }
-
 .social-btn:hover {
     transform: translateY(-10px) rotate(360deg);
     box-shadow: 0 10px 25px rgba(109, 76, 65, 0.6);
@@ -1025,40 +929,128 @@ body::after {
     color: var(--light-marron);
 }
 
-/* MUSIC BUTTON */
+/* ============================================
+   🎵 AESTHETIC MUSIC PLAYER (VINYL STYLE)
+   ============================================ */
 .music-control {
     position: fixed;
     bottom: 30px;
     right: 30px;
     z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-#playBtn {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-marron), var(--deep-marron), var(--warm-accent));
-    border: 2px solid rgba(239, 235, 233, 0.3);
-    cursor: pointer;
-    font-size: 1.5rem;
-    color: var(--soft-cream);
-    box-shadow: 0 0 20px rgba(109, 76, 65, 0.6);
-    animation: pulse 2s infinite;
+.music-player-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(62, 39, 35, 0.5);
     transition: all 0.3s ease;
+    min-width: 280px;
+}
+
+.music-player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(109, 76, 65, 0.6);
+    border-color: var(--warm-accent);
+}
+
+.vinyl-container {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+.vinyl {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle at center, var(--warm-accent) 0%, var(--warm-accent) 15%, transparent 16%),
+        radial-gradient(circle at center, var(--deep-marron) 0%, var(--deep-marron) 20%, transparent 21%),
+        repeating-radial-gradient(circle at center, var(--deep-marron) 0%, var(--deep-marron) 2px, var(--primary-marron) 2px, var(--primary-marron) 4px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s ease;
 }
 
-#playBtn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
-    border-color: var(--warm-accent);
+.vinyl.spinning {
+    animation: spin 3s linear infinite;
+}
+
+.vinyl-center {
+    width: 20px;
+    height: 20px;
+    background: var(--dark-bg);
+    border-radius: 50%;
+    border: 2px solid var(--warm-accent);
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.player-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.track-name {
+    color: var(--soft-cream);
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artist-name {
+    color: var(--light-marron);
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.player-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--soft-cream);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.control-btn:hover {
+    color: var(--warm-accent);
+    transform: scale(1.2);
+}
+
+.play-btn {
+    font-size: 1.3rem;
 }
 
 .now-playing {
     position: absolute;
-    bottom: -30px;
+    bottom: -25px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 0.85rem;
@@ -1069,44 +1061,18 @@ body::after {
     text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-/* ANIMATIONS */
-@keyframes beat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-}
-
+/* ============================================
+   ANIMATIONS
+   ============================================ */
 @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(109, 76, 65, 0.7); }
     70% { box-shadow: 0 0 0 20px rgba(109, 76, 65, 0); }
     100% { box-shadow: 0 0 0 0 rgba(109, 76, 65, 0); }
 }
 
-@keyframes fadeIn {
-    from {opacity: 0;}
-    to {opacity: 1;}
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes glow {
-    from {
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 20px rgba(109, 76, 65, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
-    }
-    to {
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 30px rgba(109, 76, 65, 0.7), 0 0 60px rgba(212, 175, 55, 0.4), 0 0 80px rgba(212, 175, 55, 0.2);
-    }
-}
-
-/* RESPONSIVE */
+/* ============================================
+   RESPONSIVE
+   ============================================ */
 @media (max-width: 968px) {
     .nav-links {
         position: fixed;
@@ -1120,23 +1086,32 @@ body::after {
         padding: 40px 0;
         gap: 0;
         backdrop-filter: blur(10px);
-        border-top: 2px solid rgba(212, 175, 55, 0.2);
+        border-top: 2px solid var(--glass-border);
     }
 
     .nav-links.active { right: 0; }
     .nav-links li { margin: 25px 0; }
     .nav-links a { color: var(--soft-cream); font-size: 1.2rem; }
     .burger { display: flex; }
+    
     .hero h1 { font-size: 3rem; }
     .hero p { font-size: 1rem; }
     .section-title { font-size: 2.5rem; }
     .photo-frame { width: 100%; max-width: 350px; }
     .stats { gap: 30px; }
-    .glass-effect { padding: 30px 20px; }
-    .hearts li { font-size: calc(var(--s) * 15px) !important; }
+    .about-card { padding: 30px 20px; }
     
     .video-thumbnail-video { height: 250px; }
     .video-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+    
+    .music-player-card {
+        min-width: 250px;
+        padding: 12px;
+    }
+    .vinyl-container {
+        width: 60px;
+        height: 60px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1144,7 +1119,6 @@ body::after {
     .section-title { font-size: 2rem; }
     .about-text h3 { font-size: 1.8rem; }
     .social-btn { width: 50px; height: 50px; font-size: 1.5rem; }
-    #playBtn { width: 50px; height: 50px; font-size: 1.2rem; }
     
     .video-thumbnail-video { height: 200px; }
     .play-icon-large { font-size: 3rem; }
@@ -1156,4 +1130,19 @@ body::after {
     .video-item.portrait .video-thumb-video { aspect-ratio: 9/16; max-height: 350px; }
     .video-info { min-height: 70px; }
     .video-info h4 { font-size: 0.95rem; }
+    
+    .music-control {
+        bottom: 20px;
+        right: 20px;
+    }
+    .music-player-card {
+        min-width: 220px;
+        padding: 10px;
+    }
+    .vinyl-container {
+        width: 50px;
+        height: 50px;
+    }
+    .track-name { font-size: 0.85rem; }
+    .control-btn { font-size: 0.9rem; }
 }
