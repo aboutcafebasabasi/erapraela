@@ -3,47 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TheEraPraela</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <!-- Icon Library -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- CSS Link -->
+    <title>TheEraPraela ❤️</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- ANIMASI HEARTS JATUH -->
-    <ul class="falling-hearts-global">
-        <li style="--i:1;--s:0.8;--d:12;--x:5;"><i class="fas fa-heart"></i></li>
-        <li style="--i:2;--s:1;--d:15;--x:15;"><i class="fas fa-heart"></i></li>
-        <li style="--i:3;--s:0.6;--d:10;--x:25;"><i class="fas fa-heart"></i></li>
-        <li style="--i:4;--s:1.2;--d:18;--x:35;"><i class="fas fa-heart"></i></li>
-        <li style="--i:5;--s:0.7;--d:13;--x:45;"><i class="fas fa-heart"></i></li>
-        <li style="--i:6;--s:1;--d:16;--x:55;"><i class="fas fa-heart"></i></li>
-        <li style="--i:7;--s:0.9;--d:11;--x:65;"><i class="fas fa-heart"></i></li>
-        <li style="--i:8;--s:1.1;--d:14;--x:75;"><i class="fas fa-heart"></i></li>
-        <li style="--i:9;--s:0.8;--d:17;--x:85;"><i class="fas fa-heart"></i></li>
-        <li style="--i:10;--s:1;--d:12;--x:95;"><i class="fas fa-heart"></i></li>
-    </ul>
-
-<!-- Audio Element -->
-<audio id="bgMusic">
-    <!-- Source akan diubah via JavaScript -->
-    Browser kamu tidak support audio.
-</audio>
-
-<!-- Tombol Music Floating -->
-<div class="music-control">
-    <button id="playBtn" onclick="toggleMusic()">
-        <i class="fas fa-play"></i>
-    </button>
-    <!-- Indikator lagu sedang diputar -->
-    <div class="now-playing" id="nowPlaying"></div>
-</div>
+    <!-- Loading Screen -->
+    <div id="romanticLoader">
+        <div class="loader-content">
+            <div class="envelope">
+                <div class="letter"></div>
+                <div class="heart">❤️</div>
+            </div>
+            <p>Menyusun kisah cinta untukmu...</p>
+        </div>
+    </div>
 
     <!-- Navbar -->
     <nav class="navbar">
@@ -62,37 +38,21 @@
         </div>
     </nav>
 
-    <!-- SECTION: HOME -->
+    <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="animation-container">
-            <div class="stars"></div>
-            <div class="twinkling"></div>
-            <ul class="hearts">
-                <li style="--i:1;--s:1;--d:5;--x:-40;"><i class="fas fa-heart"></i></li>
-                <li style="--i:2;--s:0.8;--d:7;--x:20;"><i class="fas fa-heart"></i></li>
-                <li style="--i:3;--s:1.2;--d:6;--x:50;"><i class="fas fa-heart"></i></li>
-                <li style="--i:4;--s:0.9;--d:8;--x:-20;"><i class="fas fa-heart"></i></li>
-                <li style="--i:5;--s:1.1;--d:5.5;--x:30;"><i class="fas fa-heart"></i></li>
-                <li style="--i:6;--s:0.7;--d:9;--x:-10;"><i class="fas fa-heart"></i></li>
-                <li style="--i:7;--s:1;--d:6.5;--x:40;"><i class="fas fa-heart"></i></li>
-                <li style="--i:8;--s:0.8;--d:7.5;--x:-30;"><i class="fas fa-heart"></i></li>
-                <li style="--i:9;--s:1.3;--d:5;--x:10;"><i class="fas fa-heart"></i></li>
-                <li style="--i:10;--s:0.9;--d:8.5;--x:-50;"><i class="fas fa-heart"></i></li>
-            </ul>
-        </div>
-
-        <div class="hero-content fade-in-up">
+        <div class="hero-content">
             <h1>Kepadamu, My Love....</h1>
             <p>Di antara jutaan detik waktu, aku bersyukur Tuhan memilihmu untukku.</p>
             <a href="#about" class="btn-elegant">Explore Our Story</a>
         </div>
     </section>
 
-    <!-- SECTION: ABOUT -->
+    <!-- About Section -->
     <section id="about" class="section-padding">
         <div class="container">
             <h2 class="section-title">About Us</h2>
-            <div class="about-card glass-effect">
+            <p class="subtitle">Kisah Kita</p>
+            <div class="about-card">
                 <div class="about-text">
                     <h3>Kisah Kita</h3>
                     <p>Website ini didedikasikan khusus untuk merayakan cinta kita. Dari pertemuan pertama hingga saat ini, setiap momen terasa seperti mimpi yang menjadi nyata. Terima kasih telah menjadi alasan bahagiaku.</p>
@@ -111,36 +71,35 @@
         </div>
     </section>
 
-    <!-- SECTION: PHOTO GALLERY -->
-    <section id="gallery" class="section-padding dark-bg">
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="section-padding">
         <div class="container">
-            <h2 class="section-title text-white">Our Moments</h2>
-            <p class="subtitle text-white">Klik foto di bawah untuk melihat kenangan lengkap kita.</p>
-            
+            <h2 class="section-title">Our Moments</h2>
+            <p class="subtitle">Klik foto di bawah untuk melihat kenangan lengkap kita.</p>
             <div class="gallery-preview">
                 <div class="photo-frame" onclick="openFullGallery()">
-                    <img src="assets/img/11.jpg" alt="Moment 1">
-                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                    <img src="assets/img/1.jpg" alt="Moment 1">
+                    <div class="overlay"><i class="fas fa-heart"></i></div>
                 </div>
                 <div class="photo-frame" onclick="openFullGallery()">
-                    <img src="assets/img/26.jpg" alt="Moment 2">
-                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                    <img src="assets/img/2.jpg" alt="Moment 2">
+                    <div class="overlay"><i class="fas fa-heart"></i></div>
                 </div>
                 <div class="photo-frame" onclick="openFullGallery()">
-                    <img src="assets/img/21.jpg" alt="Moment 3">
-                    <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                    <img src="assets/img/3.jpg" alt="Moment 3">
+                    <div class="overlay"><i class="fas fa-heart"></i></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MODAL FULL PHOTO GALLERY -->
+    <!-- Full Gallery Modal -->
     <div id="fullGalleryModal" class="modal">
         <span class="close-btn" onclick="closeFullGallery()">&times;</span>
         <div class="modal-content">
             <h2>Full Gallery ❤️</h2>
             <div class="gallery-grid">
-                <img src="assets/img/1.jpg">
+             <img src="assets/img/1.jpg">
                 <img src="assets/img/2.jpg">
                 <img src="assets/img/4.jpg">
                 <img src="assets/img/5.jpg">
@@ -148,17 +107,23 @@
                 <img src="assets/img/7.jpg">
                 <img src="assets/img/8.jpg">
                 <img src="assets/img/9.jpg">
+                <img src="assets/img/75.jpeg">
+                <img src="assets/img/76.jpeg">
+                <img src="assets/img/77.jpeg">
+                <img src="assets/img/25.jpg">
                 <img src="assets/img/11.jpg">
                 <img src="assets/img/15.jpg">
                 <img src="assets/img/16.jpg">
-                <img src="assets/img/17.jpg">
-                <img src="assets/img/18.jpg">
-                <img src="assets/img/19.jpg">
+                <img src="assets/img/59.jpeg">
+                <img src="assets/img/60.jpeg">
+                <img src="assets/img/61.jpeg">
+                <img src="assets/img/62.jpeg">
+                <img src="assets/img/63.jpeg">
+                <img src="assets/img/64.jpeg">
                 <img src="assets/img/20.jpg">
                 <img src="assets/img/21.jpg">
                 <img src="assets/img/22.jpg">
                 <img src="assets/img/29.jpg">
-                <img src="assets/img/25.jpg">
                 <img src="assets/img/26.jpg">
                 <img src="assets/img/12.jpg">
                 <img src="assets/img/13.jpg">
@@ -196,53 +161,53 @@
                 <img src="assets/img/56.jpeg">
                 <img src="assets/img/57.jpeg">
                 <img src="assets/img/58.jpeg">
-
+                <img src="assets/img/65.jpeg">
+                <img src="assets/img/66.jpeg">
+                <img src="assets/img/67.jpeg">
+                <img src="assets/img/68.jpeg">
+                <img src="assets/img/69.jpeg">
+                <img src="assets/img/70.jpeg">
+                <img src="assets/img/71.jpeg">
+                <img src="assets/img/72.jpeg">
+                <img src="assets/img/73.jpeg">
+                <img src="assets/img/74.jpeg">
             </div>
         </div>
     </div>
 
-    <!-- ============================================
-         SECTION: VIDEO GALLERY (THUMBNAIL DARI VIDEO)
-         ============================================ -->
-    <section id="video-section" class="section-padding video-section-bg">
+    <!-- Video Section -->
+    <section id="video-section" class="section-padding">
         <div class="container">
             <h2 class="section-title">Special Videos</h2>
-            <p class="subtitle text-white">Klik video di bawah untuk melihat semua koleksi video kita</p>
-            
-            <!-- Preview Video (Hanya 1 Video yang terlihat) -->
+            <p class="subtitle">Klik video di bawah untuk melihat semua koleksi video kita</p>
             <div class="video-preview-wrapper">
                 <div class="video-preview-card" onclick="openVideoGallery()">
                     <div class="video-thumbnail-video">
-                        <video muted preload="metadata" poster="">
+                        <video muted loop>
                             <source src="assets/video/konten/vt5.mp4" type="video/mp4">
+                            Browser kamu tidak support video tag.
                         </video>
-                        <div class="play-icon-large">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="video-badge">
-                            <i class="fas fa-film"></i> View All Videos
-                        </div>
+                        <div class="play-icon-large"><i class="fas fa-play-circle"></i></div>
+                        <div class="video-badge">View All Videos</div>
                     </div>
                     <div class="video-preview-info">
                         <h3>Our Love Collection</h3>
                         <p>Kumpulan momen terindah dalam video</p>
-                        <span class="video-count"> 9+ Videos</span>
+                        <span class="video-count">9+ Videos</span>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </section>  
 
-    <!-- ============================================
-         MODAL VIDEO GALLERY (THUMBNAIL DARI VIDEO)
-         ============================================ -->
-    <div id="videoGalleryModal" class="modal video-modal">
+    <!-- Video Gallery Modal -->
+    <div id="videoGalleryModal" class="modal">
         <span class="close-btn" onclick="closeVideoGallery()">&times;</span>
         <div class="modal-content video-modal-content">
             <h2>🎬 Video Gallery</h2>
             <p class="modal-subtitle">Koleksi video kenangan kita</p>
 
-            <!-- KATEGORI 1: TIMELAPSE -->
+            <!-- Timelapse Category -->
             <div class="video-category">
                 <div class="category-header">
                     <i class="fas fa-clock"></i>
@@ -252,12 +217,10 @@
                 <div class="video-grid">
                     <div class="video-item" onclick="playVideo('assets/video/timelapse/vt1.mp4', 'Mukbang Mie Nyinyir')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/timelapse/vt1.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Mukbang Mie Nyinyir</h4>
@@ -266,36 +229,32 @@
                     </div>
                     <div class="video-item" onclick="playVideo('assets/video/timelapse/vt2.mp4', 'Mixue')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/timelapse/vt2.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Mixue</h4>
-                            <p><i class="fas fa-clock"></i>0:31</p>
+                            <p><i class="fas fa-clock"></i> 0:31</p>
                         </div>
                     </div>
-                    <div class="video-item" onclick="playVideo('assets/video/timelapse/vt3.mp4', 'Mie Ayam Patung semut')">
+                    <div class="video-item" onclick="playVideo('assets/video/timelapse/vt3.mp4', 'Mie Ayam Patung Semut')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/timelapse/vt3.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Mie Ayam Patung semut</h4>
-                            <p><i class="fas fa-clock"></i>0:26</p>
+                            <p><i class="fas fa-clock"></i> 0:26</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- KATEGORI 2: DEEPTALK -->
+            <!-- Deeptalk Category -->
             <div class="video-category">
                 <div class="category-header">
                     <i class="fas fa-comments"></i>
@@ -303,28 +262,24 @@
                     <span class="category-badge">3 Videos</span>
                 </div>
                 <div class="video-grid">
-                    <div class="video-item" onclick="playVideo('assets/video/deeptalk/vt10.mp4', 'Ngobrol di JLS')">
+                    <div class="video-item" onclick="playVideo('assets/video/deeptalk/vt.mp4', 'Ngobrol di JLS')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/deeptalk/vt.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Ngobrol di JLS</h4>
                             <p><i class="fas fa-clock"></i> 0:36</p>
                         </div>
                     </div>
-                    <div class="video-item" onclick="playVideo('assets/video/deeptalk/vt11.mp4', 'Shock and terkejut')">
+                    <div class="video-item" onclick="playVideo('assets/video/deeptalk/vt11.mp4', 'Shock and Terkejut')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/deeptalk/vt11.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Shock and terkejut</h4>
@@ -333,12 +288,10 @@
                     </div>
                     <div class="video-item" onclick="playVideo('assets/video/deeptalk/vt12.mp4', 'Night Right')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/deeptalk/vt12.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Night Right</h4>
@@ -347,151 +300,151 @@
                     </div>
                 </div>
             </div>
-
-            <!-- KATEGORI 3: KONTEN -->
+            
+            <!-- Fun Content Category -->
             <div class="video-category">
                 <div class="category-header">
-                    <i class="fas fa-dice"></i>
+                    <i class="fas fa-laugh-beam"></i>
                     <h3>Konten Fun</h3>
                     <span class="category-badge">3+ Videos</span>
                 </div>
                 <div class="video-grid">
-                    <div class="video-item portrait" onclick="playVideo('assets/video/konten/vt5.mp4', 'Lampumerah Moments')">
+                    <div class="video-item" onclick="playVideo('assets/video/konten/vt5.mp4', 'Lampumerah Moments')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/konten/vt5.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Lampumerah Moments</h4>
                             <p><i class="fas fa-clock"></i> 0:23</p>
                         </div>
                     </div>
-                    <div class="video-item portrait" onclick="playVideo('assets/video/konten/vt7.mp4', 'Transisi Ngaya')">
+                    <div class="video-item" onclick="playVideo('assets/video/konten/vt7.mp4', 'Transisi Ngaya')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/konten/vt7.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>Transisi Ngaya</h4>
                             <p><i class="fas fa-clock"></i> 0:18</p>
                         </div>
                     </div>
-                    <div class="video-item portrait" onclick="playVideo('assets/video/konten/vt8.mp4', 'blink eye')">
+                    <div class="video-item" onclick="playVideo('assets/video/konten/vt8.mp4', 'Blink Eye')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
+                            <video muted loop>
                                 <source src="assets/video/konten/vt8.mp4" type="video/mp4">
                             </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
                         <div class="video-info">
                             <h4>blink eye</h4>
                             <p><i class="fas fa-clock"></i> 0:06</p>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!--
-            KATEGORI 4: JEDAG JEDUG 
+                </div>                
+        
+                 <!-- ✅ VLOG (BARU) -->
             <div class="video-category">
                 <div class="category-header">
-                    <i class="fas fa-plane"></i>
-                    <h3>JEDAG JEDUG</h3>
+                    <i class="fas fa-blog"></i>
+                    <h3>Konten Vlog</h3>
                     <span class="category-badge">3 Videos</span>
                 </div>
                 <div class="video-grid">
-                    <div class="video-item" onclick="playVideo('assets/videos/travel1.mp4', 'Beach Sunset')">
+                    <div class="video-item" onclick="playVideo('assets/video/vlog/v1.mp4', 'Vlog kuliner')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
-                                <source src="assets/video/Jedagjedug/1.mp4" type="video/mp4">
-                            </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <video muted loop><source src="assets/video/vlog/v1.mp4" type="video/mp4"></video>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
-                        <div class="video-info">
-                            <h4>JJ GACOAN</h4>
-                            <p><i class="fas fa-clock"></i> 0:16 min</p>
-                        </div>
+                        <div class="video-info"><h4>Vlog kuliner</h4><p><i class="fas fa-clock"></i> 2:15</p></div>
                     </div>
-                        <div class="video-item" onclick="playVideo('assets/videos/travel2.mp4', 'Mountain Adventure')">
-                            <div class="video-thumb-video">
-                                <video muted preload="metadata">
-                                    <source src="assets/videos/travel2.mp4" type="video/mp4">
-                            </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
-                        </div>
-                        <div class="video-info">
-                            <h4>Mountain Adventure</h4>
-                            <p><i class="fas fa-clock"></i> 4:30 min</p>
-                        </div>
-                    </div>
-                    <div class="video-item" onclick="playVideo('assets/videos/travel3.mp4', 'City Exploration')">
+                    <div class="video-item" onclick="playVideo('assets/video/vlog/v2.mp4', 'Vlog kalitalang')">
                         <div class="video-thumb-video">
-                            <video muted preload="metadata">
-                                <source src="assets/videos/travel3.mp4" type="video/mp4">
-                            </video>
-                            <div class="video-play-overlay">
-                                <i class="fas fa-play"></i>
-                            </div>
+                            <video muted loop><source src="assets/video/vlog/v2.mp4" type="video/mp4"></video>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
-                        <div class="video-info">
-                            <h4>City Exploration</h4>
-                            <p><i class="fas fa-clock"></i> 5:00 min</p>
+                        <div class="video-info"><h4>Vlog kalitalang</h4><p><i class="fas fa-clock"></i> 3:42</p></div>
+                    </div>
+                    <div class="video-item" onclick="playVideo('assets/video/vlog/v3.mp4', 'Vlog Day Trip')">
+                        <div class="video-thumb-video">
+                            <video muted loop><source src="assets/video/vlog/v3.mp4" type="video/mp4"></video>
+                            <div class="video-play-overlay"><i class="fas fa-play"></i></div>
                         </div>
+                        <div class="video-info"><h4>Vlog cooming soon</h4><p><i class="fas fa-clock"></i> 5:10</p></div>
                     </div>
                 </div>
             </div>
-            
-            -->
         </div>
     </div>
+    </div>
+    
 
-    <!-- MODAL VIDEO PLAYER -->
+    <!-- Video Player Modal -->
     <div id="videoPlayerModal" class="modal video-player-modal">
         <span class="close-btn" onclick="closeVideoPlayer()">&times;</span>
-        <div class="video-player-content">
+        <div class="modal-content video-player-content">
             <div class="video-player-wrapper">
                 <video id="mainVideoPlayer" controls>
                     <source src="" type="video/mp4">
                     Browser kamu tidak support video tag.
                 </video>
             </div>
-            <div class="video-player-title" id="videoPlayerTitle">Video Title</div>
+            <h3 class="video-player-title" id="videoPlayerTitle">Video Title</h3>
         </div>
     </div>
 
-    <!-- SECTION: SOSMED -->
-    <section id="sosmed" class="section-padding footer-section">
+    <!-- Footer -->
+    <footer class="footer-section" id="sosmed">
         <div class="container">
-            <h2 class="section-title text-white">Stay Connected</h2>
-            <!-- <p class="modal-subtitle">TIKTOK COMING SOON</p> -->
+            <h2 class="section-title">Stay Connected</h2>
             <div class="social-icons">
-                <a href="https://www.instagram.com/aboutcafebasabasi/" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@aboutcafebasabasi" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
-                <!--
-                    <a href="#" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
-                -->
+                <a href="https://www.instagram.com/aboutcafebasabasi/" class="social-btn" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@aboutcafebasabasi" class="social-btn" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                </a>
             </div>
-            <p class="copyright text-white">Website ini resmi dibuat oleh @TheEraPraela pada tahun 2026</p>
+            <p class="copyright">Website ini resmi dibuat oleh @TheEraPraela pada tahun 2026</p>
         </div>
-    </section>
+    </footer>
 
-    <!-- JS Link -->
+    <!-- 🎵 Aesthetic Music Player -->
+    <div class="music-control">
+        <div class="music-player-card">
+            <div class="vinyl-container">
+                <div class="vinyl" id="vinyl">
+                    <div class="vinyl-center"></div>
+                </div>
+            </div>
+            <div class="player-info">
+                <div class="track-name" id="trackName">Pilih Lagu</div>
+                <div class="artist-name">Our Playlist ❤️</div>
+                <div class="player-controls">
+                    <button class="control-btn" id="prevBtn" onclick="prevTrack()">
+                        <i class="fas fa-backward"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playBtn" onclick="toggleMusic()">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn" onclick="nextTrack()">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="now-playing" id="nowPlaying"></div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic">
+        Browser kamu tidak support audio.
+    </audio>
+
     <script src="js/script.js"></script>
 </body>
 </html>
